@@ -1,0 +1,59 @@
+{
+  "run_id": "52294e63-7953-4ca4-b742-84112ca7ffe9",
+  "input_messages": 48,
+  "unique_rentals": 47,
+  "daily_rows": 3,
+  "snapshots": 393,
+  "train_rows": 183,
+  "train_positives": 126,
+  "held_out": 75,
+  "matched_vectors": 75,
+  "matched_probabilities": 75,
+  "duplicates": 1,
+  "stale_update_rejected": true,
+  "late_check": [
+    {
+      "at": "2001-09-12T09:10:00+00:00",
+      "known": 2,
+      "hindsight": 3,
+      "delayed_ticket_visible": false
+    },
+    {
+      "at": "2001-09-12T09:14:00+00:00",
+      "known": 3,
+      "hindsight": 3,
+      "delayed_ticket_visible": true
+    }
+  ],
+  "sample_prediction": {
+    "vehicle": "kart",
+    "features": {
+      "version": "v1",
+      "as_of": "2001-09-12T10:21:00+00:00",
+      "starts_15m": 0,
+      "rentals_yesterday": 31
+    },
+    "probability": 0.8699041025926908
+  },
+  "sample_decision": "2001-09-12T10:21:30+00:00",
+  "model": {
+    "mean": [
+      1.6994535519125684,
+      30.333333333333332
+    ],
+    "scale": [
+      1.7562844930478008,
+      9.809292646374775
+    ],
+    "weights": [
+      -0.8883820603786946,
+      0.9502569524646705
+    ],
+    "bias": 0.9758937927482139,
+    "features": [
+      "starts_15m",
+      "rentals_yesterday"
+    ]
+  },
+  "brier_score": 0.33301
+}

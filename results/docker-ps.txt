@@ -1,0 +1,4 @@
+NAMES                       IMAGE                STATUS                   PORTS
+kids-rental-p2-app-1        kids-rental-p2-app   Up 3 seconds (healthy)   127.0.0.1:18204->8000/tcp
+kids-rental-p2-postgres-1   postgres:16.10       Up 3 hours (healthy)     5432/tcp
+kids-rental-p2-redis-1      redis:7.4.2-alpine   Up 3 hours (healthy)     6379/tcp

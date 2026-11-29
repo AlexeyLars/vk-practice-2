@@ -1,0 +1,43 @@
+name: kids-rental-p2
+services:
+  postgres:
+    image: postgres:16.10
+    environment:
+      POSTGRES_DB: rentals
+      POSTGRES_USER: rentals
+      POSTGRES_PASSWORD: local-practice
+    volumes:
+      - offline:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rentals"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - online:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://rentals:local-practice@postgres/rentals
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:18204:8000"
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health')"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  offline:
+  online:
